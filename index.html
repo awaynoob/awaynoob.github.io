@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO — an AI operating system for your home</title>
+<meta name="description" content="GEO is Porchlight's offline-first AI operating system. It lives on a Raspberry Pi 5, remembers your home, listens on your network and runs entirely on your own hardware.">
+<style>
+:root{--bg:#2F3236;--panel:#3A3E43;--amber:#F6A81C;--amber2:#FFE1A0;--cream:#FFF6E6;--muted:#B9B4AA;--navy:#1E2A47}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;line-height:1.6}
+a{color:var(--amber2)}
+header{position:sticky;top:0;background:rgba(47,50,54,.92);backdrop-filter:blur(6px);border-bottom:1px solid #44484E;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+.door{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(246,168,28,.45)}
+.door span{width:12px;height:20px;border-radius:6px 6px 0 0;background:var(--amber);box-shadow:0 0 10px var(--amber2)}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:.95rem}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--amber2)}
+.hero{max-width:960px;margin:0 auto;padding:96px 24px 72px;text-align:center}
+.kicker{color:var(--amber);font-size:.85rem;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.15;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--amber)}
+.sub{color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:1.1rem}
+.cta{display:inline-block;background:var(--amber);color:#1E1A10;font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;box-shadow:0 4px 18px rgba(246,168,28,.35)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid #5A5F66;margin-left:10px;box-shadow:none}
+.grid{max-width:1000px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #45494F;border-radius:16px;padding:22px}
+.card h3{color:var(--amber2);margin-bottom:8px;font-size:1.05rem}
+.card p{color:var(--muted);font-size:.95rem}
+section{max-width:900px;margin:0 auto;padding:48px 24px}
+section h2{font-size:1.6rem;margin-bottom:14px}
+section p{color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.badge{background:#33373C;border:1px solid #4A4F55;color:var(--cream);padding:7px 14px;border-radius:999px;font-size:.85rem}
+footer{border-top:1px solid #44484E;padding:26px 24px;color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--amber2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="door"><span></span></span> Porchlight</div>
+  <nav><a href="#what">What it is</a><a href="#features">Features</a><a href="#status">Status</a><a href="#download">Download</a></nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">Porchlight Robotics</div>
+  <h1>GEO. The AI that <em>lives</em> in your home.</h1>
+  <p class="sub">An offline-first AI operating system for the Raspberry Pi 5. It remembers your household, runs your smart home, listens on your network, and never ships your data to anyone. Runs entirely on your own hardware.</p>
+  <a class="cta" href="#download">Get GEO</a>
+  <a class="cta ghost" href="#features">See what it does</a>
+</div>
+
+<section id="what">
+  <h2>What GEO is</h2>
+  <p>GEO (Grounded Everyday Operations) is the mind behind Porchlight. It is a full operating-system layer for a single-board computer that turns a Raspberry Pi 5 into a private home intelligence: it plans, it remembers, it controls devices, it speaks, and it does all of it locally. No cloud account, no subscription, no telemetry.</p>
+</section>
+
+<section id="features">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Five-layer memory</h3><p>Working, episodic, semantic, procedural and reflective memory with a hashed vector index, hot/warm/cold prioritization, soft deletes and snapshot restore.</p></div>
+    <div class="card"><h3>16 specialist agents</h3><p>A planner decomposes your goals and routes work to dedicated agents for smart home, media, documents, scheduling and more.</p></div>
+    <div class="card"><h3>Dream Mode</h3><p>While your home sleeps, GEO reviews the day, consolidates memory and rehearses tomorrow's plan.</p></div>
+    <div class="card"><h3>Voice and presence</h3><p>Spoken command grammar with a confirm gate on locks and intercom broadcasts to speakers with quiet hours.</p></div>
+    <div class="card"><h3>Smart home control</h3><p>Lighting with a circadian curve, TV control, energy scheduling for deferrable loads, condition-based automations with a full audit trail.</p></div>
+    <div class="card"><h3>Safety first</h3><p>Device auth and revocation, signed MQTT with replay protection, emergency shutdown arming, and capability permissions with default deny.</p></div>
+  </div>
+</section>
+
+<section id="status">
+  <h2>Status</h2>
+  <p>GEO 2.0 is in active development and is being built out in the open. Daily builds land on a fixed schedule and the test suite grows with every release. The Android companion app (S10) ships as a signed APK; it has not yet been verified on physical hardware, so treat early builds as development previews.</p>
+  <div class="badges"><span class="badge">Offline-first</span><span class="badge">Local voice</span><span class="badge">Pi 5 ready</span><span class="badge">No telemetry</span><span class="badge">Free</span></div>
+</section>
+
+<section id="download">
+  <h2>Download</h2>
+  <p>The GEO S10 companion app APK is available on the Porchlight site, and GEO system builds are published with each release.</p>
+  <p style="margin-top:18px"><a class="cta" href="https://porchlightrobotics.sites.tab.bot">Porchlight site and GEO APK</a></p>
+</section>
+
+<footer>GEO is built by Porchlight Robotics &middot; built by awaynoob &middot; <a href="https://porchlightrobotics.sites.tab.bot">porchlightrobotics.sites.tab.bot</a></footer>
+</body>
+</html>
